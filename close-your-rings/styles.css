@@ -1,18 +1,22 @@
 :root {
-  --bg: #000;
-  --surface: #1c1c1e;
-  --surface-raised: #242426;
-  --ink: #f5f5f7;
-  --ink-soft: #d1d1d6;
-  --muted: #86868b;
-  --line: rgba(255, 255, 255, 0.12);
-  --move: #fa114f;
-  --exercise: #a4ff00;
-  --stand: #00d9ff;
-  --radius: 28px;
-  --radius-sm: 20px;
+  /* Paper and ink drawn from the supplied artwork */
+  --paper: #f6eedd;
+  --paper-deep: #ece0c6;
+  --box: #fffaf0;
+  --ink: #15120f;
+  --ink-soft: #3b342b;
+  --muted: #6a5f50;
+  --rule: #15120f;
+  --accent: #1668e3;
+  --accent-ink: #ffffff;
+  --yellow: #ffd426;
+
+  --frame: 3px;
+  --gutter: 14px;
   --page: min(1120px, calc(100% - 48px));
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Avenir Next Condensed", "HelveticaNeue-CondensedBold", "Arial Narrow", "Roboto Condensed", Impact, Haettenschweiler, sans-serif;
 }
 
 *,
@@ -22,7 +26,7 @@
 }
 
 html {
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   scroll-behavior: smooth;
@@ -33,7 +37,10 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--bg);
+  background-color: var(--paper);
+  /* Halftone dot texture, the same screen the artwork is printed with */
+  background-image: radial-gradient(rgba(21, 18, 15, 0.06) 1px, transparent 1.3px);
+  background-size: 7px 7px;
   color: var(--ink);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -45,15 +52,14 @@ h1,
 h2,
 h3,
 p,
-ul,
-ol {
-  margin-top: 0;
+figure {
+  margin: 0;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
 }
 
 img {
@@ -63,19 +69,32 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid #fff;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip {
   position: absolute;
   left: -9999px;
   top: 8px;
-  z-index: 10;
+  z-index: 20;
   padding: 10px 16px;
-  border-radius: 999px;
-  background: #fff;
-  color: #000;
+  border: var(--frame) solid var(--ink);
+  background: var(--box);
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -89,24 +108,30 @@ img {
   padding: 18px 0 72px;
 }
 
-/* Top bar */
+/* Masthead */
 
-.topbar {
+.masthead {
+  margin-bottom: clamp(20px, 3vw, 34px);
+  border-bottom: var(--frame) solid var(--rule);
+}
+
+.masthead__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 8px 0 20px;
+  gap: 10px 24px;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid rgba(21, 18, 15, 0.28);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
 }
 
@@ -121,268 +146,349 @@ img {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 6px 22px;
 }
 
 .nav a {
-  color: var(--muted);
   font-size: 0.9375rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .nav a:hover {
-  color: var(--ink);
+  text-decoration: underline;
 }
 
-/* Typography */
-
-.eyebrow {
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+.masthead__line {
+  padding: clamp(10px, 1.6vw, 18px) 0 clamp(12px, 1.8vw, 20px);
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.masthead__presents {
+  display: block;
+  font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  letter-spacing: 0.08em;
+}
+
+.masthead__title {
+  display: block;
+  font-size: clamp(3rem, 9.4vw, 7.2rem);
+}
+
+/* Opening answer and CTA */
+
+.opening {
+  padding-bottom: clamp(22px, 3vw, 34px);
 }
 
 h1 {
-  margin-bottom: 0;
-  font-size: clamp(2.35rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.024em;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
   text-wrap: balance;
-}
-
-h2 {
-  margin-bottom: 0;
-  font-size: clamp(1.95rem, 4.4vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-h3 {
-  margin-bottom: 10px;
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-/* Buttons */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 54px;
-  padding: 0 30px;
-  border: 0;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
-.button--primary {
-  background: #fff;
-  color: #000;
-}
-
-.button--primary:hover {
-  background: #e8e8ed;
-}
-
-/* Hero */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  grid-template-areas:
-    "head head"
-    "copy rings";
-  align-items: center;
-  gap: 24px clamp(28px, 5vw, 64px);
-  padding: clamp(12px, 3vh, 28px) 0 clamp(36px, 6vh, 64px);
-}
-
-.hero h1 {
-  grid-area: head;
-}
-
-.hero__copy {
-  grid-area: copy;
-}
-
-.rings {
-  grid-area: rings;
 }
 
 .answer {
-  max-width: 54ch;
-  margin-bottom: 0;
-  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
-  line-height: 1.45;
-  letter-spacing: -0.008em;
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
 }
 
 .cta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px 20px;
-  margin-top: 28px;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+.button,
+.letter--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--frame) solid var(--ink);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button {
+  min-height: 54px;
+  padding: 0 30px;
+  font-size: 1.0625rem;
+}
+
+.button:hover,
+.letter--link:hover {
+  background: #0f55c4;
 }
 
 .cta__note {
-  max-width: 30ch;
-  margin-bottom: 0;
+  max-width: 34ch;
   color: var(--muted);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
 
-/* Sections */
+/* Shortcuts to the written steps, for readers who skip the comic */
 
-.section {
-  padding: clamp(56px, 9vw, 112px) 0;
-  border-top: 1px solid var(--line);
-}
-
-.section__head {
-  max-width: 780px;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-
-.section__lead {
-  max-width: 62ch;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 1.125rem;
-}
-
-/* Option cards */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.card {
+.shortcuts {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  border-radius: var(--radius);
-  background: var(--surface);
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 0.9375rem;
 }
 
-.card--accent {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background:
-    linear-gradient(160deg, rgba(250, 17, 79, 0.2), rgba(164, 255, 0, 0.07) 55%, rgba(0, 217, 255, 0.14));
-}
-
-.card__tag {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.75rem;
+.shortcuts a {
   font-weight: 600;
-  letter-spacing: 0.08em;
+}
+
+/* The separator rides on the link before it, so it can never start a wrapped line */
+.shortcuts a:not(:last-child)::after {
+  content: "·";
+  margin: 0 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Comic */
+
+.comic__label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 3px 10px 4px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.card p {
+.tier {
+  display: grid;
+  gap: var(--gutter);
+  margin-bottom: var(--gutter);
+}
+
+.tier:last-child {
   margin-bottom: 0;
-  color: var(--ink-soft);
 }
 
-.card__foot {
-  margin-top: auto;
-  padding-top: 8px;
-  color: var(--muted) !important;
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Grid items default to a min-content minimum, which a wide image can blow out */
+  min-width: 0;
+  container-type: inline-size;
+  scroll-margin-top: 20px;
+}
+
+/* The frame wraps the artwork and nothing else */
+.panel__art {
+  position: relative;
+  min-width: 0;
+  border: var(--frame) solid var(--ink);
+  background: var(--paper);
+}
+
+.panel__art picture {
+  display: block;
+}
+
+.panel__art img {
+  width: 100%;
+  height: auto;
+  /* Native proportions are reserved explicitly, and the art can never be stretched */
+  aspect-ratio: 1448 / 1086;
+  object-fit: contain;
+  object-position: top center;
+  background: var(--paper-deep);
+  /* Only shows when images are disabled: keeps the alt text compact inside the frame */
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+#panel-03 .panel__art img,
+#panel-06 .panel__art img {
+  aspect-ratio: 1536 / 1024;
+}
+
+#panel-04 .panel__art img {
+  aspect-ratio: 1 / 1;
+}
+
+.panel__num {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  z-index: 3;
+  display: inline-block;
+  min-width: 30px;
+  padding: 2px 7px 3px;
+  background: var(--ink);
+  color: var(--box);
+  font-family: var(--font-display);
+  font-stretch: condensed;
   font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
-/* Steps */
+/* Lettering — caption band attached below the frame (narrow widths) */
 
-.steps {
+.panel__letters {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 16px;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: var(--box);
+}
+
+.letter {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.3;
 }
 
-.step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--surface);
+.letter--narration {
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.step__num {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 1rem;
+.letter--speech {
+  justify-self: start;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 1.4em;
+  background: #fff;
   font-weight: 700;
 }
 
-.step__title {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+.letter--badge {
+  justify-self: start;
+  padding: 6px 12px 7px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.step__text {
-  display: block;
-  color: var(--muted);
-  font-size: 0.96875rem;
-  line-height: 1.45;
-}
-
-.steps__note {
-  max-width: 72ch;
-  margin: 20px 0 0;
-  color: var(--muted);
+.letter--link {
+  justify-self: start;
+  min-height: 46px;
+  padding: 0 18px;
   font-size: 0.9375rem;
 }
 
-/* FAQ */
+/* “Yesterday” labels sit on the artwork, just outside the phone */
 
+.label {
+  position: absolute;
+  z-index: 2;
+  display: inline-block;
+  padding: 2px 7px 3px;
+  background: var(--ink);
+  color: var(--box);
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.label--p01 {
+  left: 15%;
+  top: 24.5%;
+  font-size: clamp(0.62rem, 2.5cqw, 0.82rem);
+}
+
+.label--p05 {
+  left: 67%;
+  top: 6.5%;
+  font-size: clamp(0.68rem, 1.9cqw, 0.95rem);
+}
+
+/* Guide and FAQ */
+
+.guide,
 .faq {
-  display: grid;
-  gap: 12px;
-  max-width: 860px;
+  padding: clamp(40px, 6vw, 72px) 0 0;
+}
+
+.guide {
+  border-top: var(--frame) solid var(--rule);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.guide h2,
+.faq h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-stretch: condensed;
+  font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.guide h2:not(:first-child) {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.guide p {
+  max-width: 72ch;
 }
 
 .faq__item {
-  padding: 0 26px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  max-width: 860px;
+  border-bottom: 1.5px solid rgba(21, 18, 15, 0.3);
+}
+
+.faq__item:first-of-type {
+  border-top: 1.5px solid rgba(21, 18, 15, 0.3);
 }
 
 .faq__item summary {
@@ -390,11 +496,10 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 0;
-  font-size: 1.1875rem;
-  font-weight: 600;
+  padding: 16px 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.01em;
   cursor: pointer;
   list-style: none;
 }
@@ -406,9 +511,9 @@ h3 {
 .faq__item summary::after {
   content: "+";
   flex: none;
-  color: var(--muted);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
   line-height: 1;
 }
 
@@ -417,18 +522,17 @@ h3 {
 }
 
 .faq__item p {
-  max-width: 70ch;
-  margin: 0;
-  padding-bottom: 24px;
+  max-width: 72ch;
+  padding-bottom: 18px;
   color: var(--ink-soft);
 }
 
 /* Footer */
 
 .footer {
-  margin-top: 24px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
+  margin-top: clamp(48px, 7vw, 88px);
+  padding-top: 28px;
+  border-top: var(--frame) solid var(--rule);
 }
 
 .footer__links {
@@ -438,838 +542,233 @@ h3 {
 }
 
 .footer__links a {
-  color: var(--muted);
   font-size: 0.9375rem;
-  text-decoration: none;
-}
-
-.footer__links a:hover {
-  color: var(--ink);
+  font-weight: 600;
 }
 
 .footer__note {
   max-width: 70ch;
-  margin: 18px 0 0;
+  margin-top: 16px;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
+/* Mid widths — wrap the opening sequence into narrower rows, in reading order */
 
-/* Rings — reproduced from the app's Close Rings success animation */
-
-.rings {
-  position: relative;
-  width: min(320px, 100%);
-  margin: 0 auto;
-}
-
-.rings__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  animation: ringsCycle 6.9s linear infinite;
-}
-
-.track {
-  fill: none;
-}
-
-.track--move {
-  stroke: #1e0009;
-  stroke-width: 91;
-}
-
-.track--exercise {
-  stroke: #0a1d01;
-  stroke-width: 92;
-}
-
-.track--stand {
-  stroke: #00191d;
-  stroke-width: 92;
-}
-
-.seg {
-  fill: none;
-  stroke-linecap: butt;
-}
-
-.ring--move .seg,
-.reveal--move {
-  stroke-width: 91;
-}
-
-.ring--exercise .seg,
-.reveal--exercise {
-  stroke-width: 92;
-}
-
-.ring--stand .seg,
-.reveal--stand {
-  stroke-width: 92;
-}
-
-.base {
-  opacity: 1;
-}
-
-.baserot {
-  transform-box: view-box;
-  transform-origin: 451.5px 450px;
-}
-
-.baserot--move {
-  animation: baseIn 6.9s linear infinite, baseRotMove 6.9s linear infinite;
-}
-
-.baserot--exercise {
-  animation: baseIn 6.9s linear infinite, baseRotExercise 6.9s linear infinite;
-}
-
-.baserot--stand {
-  animation: baseIn 6.9s linear infinite, baseRotStand 6.9s linear infinite;
-}
-
-.arc {
-  opacity: 0;
-  animation: arcOut 6.9s linear infinite;
-}
-
-.headmask {
-  opacity: 1;
-  animation: capGroup 6.9s linear infinite;
-}
-
-.overlay {
-  opacity: 1;
-  animation: overlayIn 6.9s linear infinite;
-}
-
-.reveal {
-  fill: none;
-  stroke: #fff;
-  stroke-linecap: round;
-}
-
-.reveal--move {
-  stroke-dasharray: 527.4 2400.2;
-  animation: revealMove 6.9s linear infinite;
-}
-
-
-.reveal--exercise {
-  stroke-dasharray: 366.5 1759.3;
-  animation: revealExercise 6.9s linear infinite;
-}
-
-
-.reveal--stand {
-  stroke-dasharray: 602.1 1105.8;
-  animation: revealStand 6.9s linear infinite;
-}
-
-
-.capshadow {
-  transform: translate(0 10px);
-  opacity: 1;
-  animation: capGroup 6.9s linear infinite;
-}
-
-.capshadow-shape {
-  fill: #000;
-  opacity: 0.42;
-}
-
-.caprot {
-  transform-box: view-box;
-  transform-origin: 451.5px 450px;
-}
-
-.caprot--move {
-  transform: rotate(79.1deg);
-  animation: capMove 6.9s linear infinite;
-}
-
-.caprot--exercise {
-  transform: rotate(75deg);
-  animation: capExercise 6.9s linear infinite;
-}
-
-.caprot--stand {
-  transform: rotate(196.0deg);
-  animation: capStand 6.9s linear infinite;
-}
-
-.arrow {
-  fill: none;
-  stroke: #000;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@keyframes ringsCycle {
-  0% { opacity: 0; }
-  3% { opacity: 1; }
-  92% { opacity: 1; }
-  99% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-@keyframes baseIn {
-  0%, 5.3% { opacity: 0; }
-  5.9%, 100% { opacity: 1; }
-}
-
-@keyframes arcOut {
-  0%, 5.3% { opacity: 1; }
-  5.9%, 100% { opacity: 0; }
-}
-
-@keyframes capGroup {
-  0%, 5.3% { opacity: 0; }
-  5.9%, 100% { opacity: 1; }
-}
-
-@keyframes overlayIn {
-  0%, 0.4% { opacity: 0; }
-  1.2%, 100% { opacity: 1; }
-}
-
-@keyframes revealMove {
-  0.0% { stroke-dasharray: 0.0 2400.2; }
-  0.833% { stroke-dasharray: 109.8 2400.2; }
-  1.667% { stroke-dasharray: 263.6 2400.2; }
-  2.5% { stroke-dasharray: 439.4 2400.2; }
-  3.333% { stroke-dasharray: 666.0 2400.2; }
-  4.167% { stroke-dasharray: 986.1 2400.2; }
-  5.0% { stroke-dasharray: 1422.1 2400.2; }
-  5.833% { stroke-dasharray: 1974.1 2400.2; }
-  6.667% { stroke-dasharray: 193.3 2400.2; }
-  7.5% { stroke-dasharray: 780.7 2400.2; }
-  8.333% { stroke-dasharray: 1299.4 2400.2; }
-  9.167% { stroke-dasharray: 1745.1 2400.2; }
-  10.0% { stroke-dasharray: 2126.5 2400.2; }
-  10.833% { stroke-dasharray: 51.9 2400.2; }
-  11.667% { stroke-dasharray: 344.4 2400.2; }
-  12.5% { stroke-dasharray: 598.4 2400.2; }
-  13.333% { stroke-dasharray: 824.1 2400.2; }
-  14.167% { stroke-dasharray: 1025.7 2400.2; }
-  15.0% { stroke-dasharray: 1207.1 2400.2; }
-  15.833% { stroke-dasharray: 1371.1 2400.2; }
-  16.667% { stroke-dasharray: 1520.8 2400.2; }
-  17.5% { stroke-dasharray: 1656.5 2400.2; }
-  18.333% { stroke-dasharray: 1779.8 2400.2; }
-  19.167% { stroke-dasharray: 1893.5 2400.2; }
-  20.0% { stroke-dasharray: 1997.8 2400.2; }
-  20.833% { stroke-dasharray: 2092.8 2400.2; }
-  21.667% { stroke-dasharray: 2180.2 2400.2; }
-  22.5% { stroke-dasharray: 2260.5 2400.2; }
-  23.333% { stroke-dasharray: 2330.8 2400.2; }
-  24.167% { stroke-dasharray: 2395.7 2400.2; }
-  25.0% { stroke-dasharray: 60.4 2400.2; }
-  25.833% { stroke-dasharray: 120.7 2400.2; }
-  26.667% { stroke-dasharray: 172.0 2400.2; }
-  27.5% { stroke-dasharray: 219.7 2400.2; }
-  28.333% { stroke-dasharray: 262.7 2400.2; }
-  29.167% { stroke-dasharray: 301.4 2400.2; }
-  30.0% { stroke-dasharray: 336.7 2400.2; }
-  30.833% { stroke-dasharray: 368.0 2400.2; }
-  31.667% { stroke-dasharray: 396.7 2400.2; }
-  32.5% { stroke-dasharray: 422.0 2400.2; }
-  33.333% { stroke-dasharray: 443.7 2400.2; }
-  34.167% { stroke-dasharray: 463.0 2400.2; }
-  35.0% { stroke-dasharray: 479.7 2400.2; }
-  35.833% { stroke-dasharray: 493.7 2400.2; }
-  36.667% { stroke-dasharray: 505.4 2400.2; }
-  37.5% { stroke-dasharray: 513.4 2400.2; }
-  38.333% { stroke-dasharray: 520.7 2400.2; }
-  39.167% { stroke-dasharray: 524.7 2400.2; }
-  40.0% { stroke-dasharray: 527.0 2400.2; }
-  6.310% { stroke-dasharray: 2400.2 2400.2; }
-  6.390% { stroke-dasharray: 0 2400.2; }
-  10.656% { stroke-dasharray: 2400.2 2400.2; }
-  10.736% { stroke-dasharray: 0 2400.2; }
-  24.184% { stroke-dasharray: 2400.2 2400.2; }
-  24.264% { stroke-dasharray: 0 2400.2; }
-  100% { stroke-dasharray: 527.4 2400.2; }
-}
-@keyframes baseRotMove {
-  0.0% { transform: rotate(-1159.1deg); }
-  0.833% { transform: rotate(-1142.6deg); }
-  1.667% { transform: rotate(-1119.6deg); }
-  2.5% { transform: rotate(-1093.2deg); }
-  3.333% { transform: rotate(-1059.2deg); }
-  4.167% { transform: rotate(-1011.2deg); }
-  5.0% { transform: rotate(-945.8deg); }
-  5.833% { transform: rotate(-863.0deg); }
-  6.667% { transform: rotate(-770.1deg); }
-  7.5% { transform: rotate(-682.0deg); }
-  8.333% { transform: rotate(-604.2deg); }
-  9.167% { transform: rotate(-537.3deg); }
-  10.0% { transform: rotate(-480.1deg); }
-  10.833% { transform: rotate(-431.3deg); }
-  11.667% { transform: rotate(-387.4deg); }
-  12.5% { transform: rotate(-349.3deg); }
-  13.333% { transform: rotate(-315.5deg); }
-  14.167% { transform: rotate(-285.2deg); }
-  15.0% { transform: rotate(-258.0deg); }
-  15.833% { transform: rotate(-233.4deg); }
-  16.667% { transform: rotate(-211.0deg); }
-  17.5% { transform: rotate(-190.6deg); }
-  18.333% { transform: rotate(-172.1deg); }
-  19.167% { transform: rotate(-155.1deg); }
-  20.0% { transform: rotate(-139.4deg); }
-  20.833% { transform: rotate(-125.2deg); }
-  21.667% { transform: rotate(-112.1deg); }
-  22.5% { transform: rotate(-100.0deg); }
-  23.333% { transform: rotate(-89.5deg); }
-  24.167% { transform: rotate(-79.8deg); }
-  25.0% { transform: rotate(-70.0deg); }
-  25.833% { transform: rotate(-61.0deg); }
-  26.667% { transform: rotate(-53.3deg); }
-  27.5% { transform: rotate(-46.1deg); }
-  28.333% { transform: rotate(-39.7deg); }
-  29.167% { transform: rotate(-33.9deg); }
-  30.0% { transform: rotate(-28.6deg); }
-  30.833% { transform: rotate(-23.9deg); }
-  31.667% { transform: rotate(-19.6deg); }
-  32.5% { transform: rotate(-15.8deg); }
-  33.333% { transform: rotate(-12.5deg); }
-  34.167% { transform: rotate(-9.6deg); }
-  35.0% { transform: rotate(-7.1deg); }
-  35.833% { transform: rotate(-5.0deg); }
-  36.667% { transform: rotate(-3.3deg); }
-  37.5% { transform: rotate(-2.1deg); }
-  38.333% { transform: rotate(-1.0deg); }
-  39.167% { transform: rotate(-0.4deg); }
-  40.0% { transform: rotate(-0.0deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes capMove {
-  0.0% { transform: rotate(0.0deg); }
-  0.833% { transform: rotate(16.5deg); }
-  1.667% { transform: rotate(39.5deg); }
-  2.5% { transform: rotate(65.9deg); }
-  3.333% { transform: rotate(99.9deg); }
-  4.167% { transform: rotate(147.9deg); }
-  5.0% { transform: rotate(213.3deg); }
-  5.833% { transform: rotate(296.1deg); }
-  6.667% { transform: rotate(389.0deg); }
-  7.5% { transform: rotate(477.1deg); }
-  8.333% { transform: rotate(554.9deg); }
-  9.167% { transform: rotate(621.8deg); }
-  10.0% { transform: rotate(679.0deg); }
-  10.833% { transform: rotate(727.8deg); }
-  11.667% { transform: rotate(771.6deg); }
-  12.5% { transform: rotate(809.8deg); }
-  13.333% { transform: rotate(843.6deg); }
-  14.167% { transform: rotate(873.9deg); }
-  15.0% { transform: rotate(901.1deg); }
-  15.833% { transform: rotate(925.6deg); }
-  16.667% { transform: rotate(948.1deg); }
-  17.5% { transform: rotate(968.4deg); }
-  18.333% { transform: rotate(987.0deg); }
-  19.167% { transform: rotate(1004.0deg); }
-  20.0% { transform: rotate(1019.6deg); }
-  20.833% { transform: rotate(1033.9deg); }
-  21.667% { transform: rotate(1047.0deg); }
-  22.5% { transform: rotate(1059.0deg); }
-  23.333% { transform: rotate(1069.6deg); }
-  24.167% { transform: rotate(1079.3deg); }
-  25.0% { transform: rotate(1089.1deg); }
-  25.833% { transform: rotate(1098.1deg); }
-  26.667% { transform: rotate(1105.8deg); }
-  27.5% { transform: rotate(1113.0deg); }
-  28.333% { transform: rotate(1119.4deg); }
-  29.167% { transform: rotate(1125.2deg); }
-  30.0% { transform: rotate(1130.5deg); }
-  30.833% { transform: rotate(1135.2deg); }
-  31.667% { transform: rotate(1139.5deg); }
-  32.5% { transform: rotate(1143.3deg); }
-  33.333% { transform: rotate(1146.5deg); }
-  34.167% { transform: rotate(1149.5deg); }
-  35.0% { transform: rotate(1152.0deg); }
-  35.833% { transform: rotate(1154.0deg); }
-  36.667% { transform: rotate(1155.8deg); }
-  37.5% { transform: rotate(1157.0deg); }
-  38.333% { transform: rotate(1158.1deg); }
-  39.167% { transform: rotate(1158.7deg); }
-  40.0% { transform: rotate(1159.0deg); }
-  100% { transform: rotate(1159.1deg); }
-}
-@keyframes revealExercise {
-  0.0% { stroke-dasharray: 0.0 1759.3; }
-  0.833% { stroke-dasharray: 91.1 1759.3; }
-  1.667% { stroke-dasharray: 218.7 1759.3; }
-  2.5% { stroke-dasharray: 364.6 1759.3; }
-  3.333% { stroke-dasharray: 571.7 1759.3; }
-  4.167% { stroke-dasharray: 866.6 1759.3; }
-  5.0% { stroke-dasharray: 1264.3 1759.3; }
-  5.833% { stroke-dasharray: 23.9 1759.3; }
-  6.667% { stroke-dasharray: 455.9 1759.3; }
-  7.5% { stroke-dasharray: 875.7 1759.3; }
-  8.333% { stroke-dasharray: 1232.1 1759.3; }
-  9.167% { stroke-dasharray: 1535.1 1759.3; }
-  10.0% { stroke-dasharray: 34.8 1759.3; }
-  10.833% { stroke-dasharray: 255.6 1759.3; }
-  11.667% { stroke-dasharray: 454.6 1759.3; }
-  12.5% { stroke-dasharray: 627.9 1759.3; }
-  13.333% { stroke-dasharray: 781.0 1759.3; }
-  14.167% { stroke-dasharray: 918.1 1759.3; }
-  15.0% { stroke-dasharray: 1042.1 1759.3; }
-  15.833% { stroke-dasharray: 1153.1 1759.3; }
-  16.667% { stroke-dasharray: 1254.0 1759.3; }
-  17.5% { stroke-dasharray: 1345.6 1759.3; }
-  18.333% { stroke-dasharray: 1429.2 1759.3; }
-  19.167% { stroke-dasharray: 1505.0 1759.3; }
-  20.0% { stroke-dasharray: 1574.0 1759.3; }
-  20.833% { stroke-dasharray: 1637.6 1759.3; }
-  21.667% { stroke-dasharray: 1695.6 1759.3; }
-  22.5% { stroke-dasharray: 1748.1 1759.3; }
-  23.333% { stroke-dasharray: 36.4 1759.3; }
-  24.167% { stroke-dasharray: 79.6 1759.3; }
-  25.0% { stroke-dasharray: 119.5 1759.3; }
-  25.833% { stroke-dasharray: 155.4 1759.3; }
-  26.667% { stroke-dasharray: 187.4 1759.3; }
-  27.5% { stroke-dasharray: 216.6 1759.3; }
-  28.333% { stroke-dasharray: 242.2 1759.3; }
-  29.167% { stroke-dasharray: 265.6 1759.3; }
-  30.0% { stroke-dasharray: 286.1 1759.3; }
-  30.833% { stroke-dasharray: 303.2 1759.3; }
-  31.667% { stroke-dasharray: 318.6 1759.3; }
-  32.5% { stroke-dasharray: 331.6 1759.3; }
-  33.333% { stroke-dasharray: 342.6 1759.3; }
-  34.167% { stroke-dasharray: 351.1 1759.3; }
-  35.0% { stroke-dasharray: 357.5 1759.3; }
-  35.833% { stroke-dasharray: 362.3 1759.3; }
-  36.667% { stroke-dasharray: 364.9 1759.3; }
-  37.5% { stroke-dasharray: 366.5 1759.3; }
-  38.333% { stroke-dasharray: 366.5 1759.3; }
-  39.167% { stroke-dasharray: 366.5 1759.3; }
-  40.0% { stroke-dasharray: 366.5 1759.3; }
-  5.762% { stroke-dasharray: 1759.3 1759.3; }
-  5.842% { stroke-dasharray: 0 1759.3; }
-  9.842% { stroke-dasharray: 1759.3 1759.3; }
-  9.922% { stroke-dasharray: 0 1759.3; }
-  22.658% { stroke-dasharray: 1759.3 1759.3; }
-  22.738% { stroke-dasharray: 0 1759.3; }
-  100% { stroke-dasharray: 366.5 1759.3; }
-}
-@keyframes baseRotExercise {
-  0.0% { transform: rotate(-1155.0deg); }
-  0.833% { transform: rotate(-1136.3deg); }
-  1.667% { transform: rotate(-1110.2deg); }
-  2.5% { transform: rotate(-1080.4deg); }
-  3.333% { transform: rotate(-1038.0deg); }
-  4.167% { transform: rotate(-977.7deg); }
-  5.0% { transform: rotate(-896.3deg); }
-  5.833% { transform: rotate(-790.1deg); }
-  6.667% { transform: rotate(-701.7deg); }
-  7.5% { transform: rotate(-615.8deg); }
-  8.333% { transform: rotate(-542.9deg); }
-  9.167% { transform: rotate(-480.9deg); }
-  10.0% { transform: rotate(-427.9deg); }
-  10.833% { transform: rotate(-382.7deg); }
-  11.667% { transform: rotate(-342.0deg); }
-  12.5% { transform: rotate(-306.5deg); }
-  13.333% { transform: rotate(-275.2deg); }
-  14.167% { transform: rotate(-247.1deg); }
-  15.0% { transform: rotate(-221.8deg); }
-  15.833% { transform: rotate(-199.0deg); }
-  16.667% { transform: rotate(-178.4deg); }
-  17.5% { transform: rotate(-159.7deg); }
-  18.333% { transform: rotate(-142.6deg); }
-  19.167% { transform: rotate(-127.0deg); }
-  20.0% { transform: rotate(-112.9deg); }
-  20.833% { transform: rotate(-99.9deg); }
-  21.667% { transform: rotate(-88.0deg); }
-  22.5% { transform: rotate(-77.3deg); }
-  23.333% { transform: rotate(-67.5deg); }
-  24.167% { transform: rotate(-58.7deg); }
-  25.0% { transform: rotate(-50.6deg); }
-  25.833% { transform: rotate(-43.2deg); }
-  26.667% { transform: rotate(-36.7deg); }
-  27.5% { transform: rotate(-30.7deg); }
-  28.333% { transform: rotate(-25.4deg); }
-  29.167% { transform: rotate(-20.6deg); }
-  30.0% { transform: rotate(-16.5deg); }
-  30.833% { transform: rotate(-13.0deg); }
-  31.667% { transform: rotate(-9.8deg); }
-  32.5% { transform: rotate(-7.1deg); }
-  33.333% { transform: rotate(-4.9deg); }
-  34.167% { transform: rotate(-3.2deg); }
-  35.0% { transform: rotate(-1.9deg); }
-  35.833% { transform: rotate(-0.9deg); }
-  36.667% { transform: rotate(-0.3deg); }
-  37.5% { transform: rotate(0.0deg); }
-  38.333% { transform: rotate(0.0deg); }
-  39.167% { transform: rotate(0.0deg); }
-  40.0% { transform: rotate(0.0deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes capExercise {
-  0.0% { transform: rotate(0.0deg); }
-  0.833% { transform: rotate(18.6deg); }
-  1.667% { transform: rotate(44.8deg); }
-  2.5% { transform: rotate(74.6deg); }
-  3.333% { transform: rotate(117.0deg); }
-  4.167% { transform: rotate(177.3deg); }
-  5.0% { transform: rotate(258.7deg); }
-  5.833% { transform: rotate(364.9deg); }
-  6.667% { transform: rotate(453.3deg); }
-  7.5% { transform: rotate(539.2deg); }
-  8.333% { transform: rotate(612.1deg); }
-  9.167% { transform: rotate(674.1deg); }
-  10.0% { transform: rotate(727.1deg); }
-  10.833% { transform: rotate(772.3deg); }
-  11.667% { transform: rotate(813.0deg); }
-  12.5% { transform: rotate(848.5deg); }
-  13.333% { transform: rotate(879.8deg); }
-  14.167% { transform: rotate(907.9deg); }
-  15.0% { transform: rotate(933.2deg); }
-  15.833% { transform: rotate(956.0deg); }
-  16.667% { transform: rotate(976.6deg); }
-  17.5% { transform: rotate(995.3deg); }
-  18.333% { transform: rotate(1012.4deg); }
-  19.167% { transform: rotate(1028.0deg); }
-  20.0% { transform: rotate(1042.1deg); }
-  20.833% { transform: rotate(1055.1deg); }
-  21.667% { transform: rotate(1067.0deg); }
-  22.5% { transform: rotate(1077.7deg); }
-  23.333% { transform: rotate(1087.5deg); }
-  24.167% { transform: rotate(1096.3deg); }
-  25.0% { transform: rotate(1104.4deg); }
-  25.833% { transform: rotate(1111.8deg); }
-  26.667% { transform: rotate(1118.3deg); }
-  27.5% { transform: rotate(1124.3deg); }
-  28.333% { transform: rotate(1129.6deg); }
-  29.167% { transform: rotate(1134.4deg); }
-  30.0% { transform: rotate(1138.5deg); }
-  30.833% { transform: rotate(1142.0deg); }
-  31.667% { transform: rotate(1145.2deg); }
-  32.5% { transform: rotate(1147.9deg); }
-  33.333% { transform: rotate(1150.1deg); }
-  34.167% { transform: rotate(1151.8deg); }
-  35.0% { transform: rotate(1153.1deg); }
-  35.833% { transform: rotate(1154.1deg); }
-  36.667% { transform: rotate(1154.7deg); }
-  37.5% { transform: rotate(1155.0deg); }
-  38.333% { transform: rotate(1155.0deg); }
-  39.167% { transform: rotate(1155.0deg); }
-  40.0% { transform: rotate(1155.0deg); }
-  100% { transform: rotate(1155.0deg); }
-}
-@keyframes revealStand {
-  0.0% { stroke-dasharray: 0.0 1105.8; }
-  0.833% { stroke-dasharray: 71.8 1105.8; }
-  1.667% { stroke-dasharray: 172.3 1105.8; }
-  2.5% { stroke-dasharray: 287.2 1105.8; }
-  3.333% { stroke-dasharray: 441.7 1105.8; }
-  4.167% { stroke-dasharray: 659.5 1105.8; }
-  5.0% { stroke-dasharray: 924.6 1105.8; }
-  5.833% { stroke-dasharray: 81.9 1105.8; }
-  6.667% { stroke-dasharray: 304.7 1105.8; }
-  7.5% { stroke-dasharray: 489.0 1105.8; }
-  8.333% { stroke-dasharray: 642.2 1105.8; }
-  9.167% { stroke-dasharray: 771.8 1105.8; }
-  10.0% { stroke-dasharray: 882.7 1105.8; }
-  10.833% { stroke-dasharray: 979.1 1105.8; }
-  11.667% { stroke-dasharray: 1063.5 1105.8; }
-  12.5% { stroke-dasharray: 30.3 1105.8; }
-  13.333% { stroke-dasharray: 98.0 1105.8; }
-  14.167% { stroke-dasharray: 157.0 1105.8; }
-  15.0% { stroke-dasharray: 209.8 1105.8; }
-  15.833% { stroke-dasharray: 257.4 1105.8; }
-  16.667% { stroke-dasharray: 299.5 1105.8; }
-  17.5% { stroke-dasharray: 337.7 1105.8; }
-  18.333% { stroke-dasharray: 372.6 1105.8; }
-  19.167% { stroke-dasharray: 403.2 1105.8; }
-  20.0% { stroke-dasharray: 431.7 1105.8; }
-  20.833% { stroke-dasharray: 456.2 1105.8; }
-  21.667% { stroke-dasharray: 479.2 1105.8; }
-  22.5% { stroke-dasharray: 498.5 1105.8; }
-  23.333% { stroke-dasharray: 517.1 1105.8; }
-  24.167% { stroke-dasharray: 532.3 1105.8; }
-  25.0% { stroke-dasharray: 546.5 1105.8; }
-  25.833% { stroke-dasharray: 558.4 1105.8; }
-  26.667% { stroke-dasharray: 569.0 1105.8; }
-  27.5% { stroke-dasharray: 577.5 1105.8; }
-  28.333% { stroke-dasharray: 585.6 1105.8; }
-  29.167% { stroke-dasharray: 590.7 1105.8; }
-  30.0% { stroke-dasharray: 595.9 1105.8; }
-  30.833% { stroke-dasharray: 599.0 1105.8; }
-  31.667% { stroke-dasharray: 601.0 1105.8; }
-  32.5% { stroke-dasharray: 602.1 1105.8; }
-  33.333% { stroke-dasharray: 602.1 1105.8; }
-  34.167% { stroke-dasharray: 602.1 1105.8; }
-  35.0% { stroke-dasharray: 602.1 1105.8; }
-  35.833% { stroke-dasharray: 602.1 1105.8; }
-  36.667% { stroke-dasharray: 602.1 1105.8; }
-  37.5% { stroke-dasharray: 602.1 1105.8; }
-  38.333% { stroke-dasharray: 602.1 1105.8; }
-  39.167% { stroke-dasharray: 602.1 1105.8; }
-  40.0% { stroke-dasharray: 602.1 1105.8; }
-  5.492% { stroke-dasharray: 1105.8 1105.8; }
-  5.572% { stroke-dasharray: 0 1105.8; }
-  12.113% { stroke-dasharray: 1105.8 1105.8; }
-  12.193% { stroke-dasharray: 0 1105.8; }
-  100% { stroke-dasharray: 602.1 1105.8; }
-}
-@keyframes baseRotStand {
-  0.0% { transform: rotate(-916.0deg); }
-  0.833% { transform: rotate(-892.6deg); }
-  1.667% { transform: rotate(-859.9deg); }
-  2.5% { transform: rotate(-822.5deg); }
-  3.333% { transform: rotate(-772.2deg); }
-  4.167% { transform: rotate(-701.3deg); }
-  5.0% { transform: rotate(-615.0deg); }
-  5.833% { transform: rotate(-529.4deg); }
-  6.667% { transform: rotate(-456.8deg); }
-  7.5% { transform: rotate(-396.8deg); }
-  8.333% { transform: rotate(-347.0deg); }
-  9.167% { transform: rotate(-304.8deg); }
-  10.0% { transform: rotate(-268.6deg); }
-  10.833% { transform: rotate(-237.2deg); }
-  11.667% { transform: rotate(-209.8deg); }
-  12.5% { transform: rotate(-186.1deg); }
-  13.333% { transform: rotate(-164.1deg); }
-  14.167% { transform: rotate(-144.9deg); }
-  15.0% { transform: rotate(-127.7deg); }
-  15.833% { transform: rotate(-112.2deg); }
-  16.667% { transform: rotate(-98.5deg); }
-  17.5% { transform: rotate(-86.0deg); }
-  18.333% { transform: rotate(-74.7deg); }
-  19.167% { transform: rotate(-64.8deg); }
-  20.0% { transform: rotate(-55.4deg); }
-  20.833% { transform: rotate(-47.5deg); }
-  21.667% { transform: rotate(-40.0deg); }
-  22.5% { transform: rotate(-33.7deg); }
-  23.333% { transform: rotate(-27.6deg); }
-  24.167% { transform: rotate(-22.7deg); }
-  25.0% { transform: rotate(-18.1deg); }
-  25.833% { transform: rotate(-14.2deg); }
-  26.667% { transform: rotate(-10.8deg); }
-  27.5% { transform: rotate(-8.0deg); }
-  28.333% { transform: rotate(-5.4deg); }
-  29.167% { transform: rotate(-3.7deg); }
-  30.0% { transform: rotate(-2.0deg); }
-  30.833% { transform: rotate(-1.0deg); }
-  31.667% { transform: rotate(-0.4deg); }
-  32.5% { transform: rotate(0.0deg); }
-  33.333% { transform: rotate(0.0deg); }
-  34.167% { transform: rotate(0.0deg); }
-  35.0% { transform: rotate(0.0deg); }
-  35.833% { transform: rotate(0.0deg); }
-  36.667% { transform: rotate(0.0deg); }
-  37.5% { transform: rotate(0.0deg); }
-  38.333% { transform: rotate(0.0deg); }
-  39.167% { transform: rotate(0.0deg); }
-  40.0% { transform: rotate(0.0deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes capStand {
-  0.0% { transform: rotate(0.0deg); }
-  0.833% { transform: rotate(23.4deg); }
-  1.667% { transform: rotate(56.1deg); }
-  2.5% { transform: rotate(93.5deg); }
-  3.333% { transform: rotate(143.8deg); }
-  4.167% { transform: rotate(214.7deg); }
-  5.0% { transform: rotate(301.0deg); }
-  5.833% { transform: rotate(386.6deg); }
-  6.667% { transform: rotate(459.2deg); }
-  7.5% { transform: rotate(519.2deg); }
-  8.333% { transform: rotate(569.0deg); }
-  9.167% { transform: rotate(611.2deg); }
-  10.0% { transform: rotate(647.4deg); }
-  10.833% { transform: rotate(678.8deg); }
-  11.667% { transform: rotate(706.2deg); }
-  12.5% { transform: rotate(729.9deg); }
-  13.333% { transform: rotate(751.9deg); }
-  14.167% { transform: rotate(771.1deg); }
-  15.0% { transform: rotate(788.3deg); }
-  15.833% { transform: rotate(803.8deg); }
-  16.667% { transform: rotate(817.5deg); }
-  17.5% { transform: rotate(830.0deg); }
-  18.333% { transform: rotate(841.3deg); }
-  19.167% { transform: rotate(851.2deg); }
-  20.0% { transform: rotate(860.6deg); }
-  20.833% { transform: rotate(868.5deg); }
-  21.667% { transform: rotate(876.0deg); }
-  22.5% { transform: rotate(882.3deg); }
-  23.333% { transform: rotate(888.4deg); }
-  24.167% { transform: rotate(893.3deg); }
-  25.0% { transform: rotate(897.9deg); }
-  25.833% { transform: rotate(901.8deg); }
-  26.667% { transform: rotate(905.2deg); }
-  27.5% { transform: rotate(908.0deg); }
-  28.333% { transform: rotate(910.6deg); }
-  29.167% { transform: rotate(912.3deg); }
-  30.0% { transform: rotate(914.0deg); }
-  30.833% { transform: rotate(915.0deg); }
-  31.667% { transform: rotate(915.6deg); }
-  32.5% { transform: rotate(916.0deg); }
-  33.333% { transform: rotate(916.0deg); }
-  34.167% { transform: rotate(916.0deg); }
-  35.0% { transform: rotate(916.0deg); }
-  35.833% { transform: rotate(916.0deg); }
-  36.667% { transform: rotate(916.0deg); }
-  37.5% { transform: rotate(916.0deg); }
-  38.333% { transform: rotate(916.0deg); }
-  39.167% { transform: rotate(916.0deg); }
-  40.0% { transform: rotate(916.0deg); }
-  100% { transform: rotate(916.0deg); }
-}
-
-/* Hover and focus polish */
-
-.button--primary:hover {
-  background: #f2f2f7;
-  box-shadow: 0 10px 32px rgba(255, 255, 255, 0.2);
-  transform: translateY(-1px);
-}
-
-.brand {
-  transition: opacity 0.2s ease;
-}
-
-.brand:hover {
-  opacity: 0.72;
-}
-
-.nav a {
-  position: relative;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.nav a:hover::after {
-  transform: scaleX(1);
-}
-
-.card {
-  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
-}
-
-.card--accent:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow: 0 26px 60px rgba(250, 17, 79, 0.2);
-}
-
-.faq__item {
-  transition: background-color 0.25s ease;
-}
-
-.faq__item:hover {
-  background: var(--surface-raised);
-}
-
-.faq__item summary::after {
-  transition: color 0.2s ease;
-}
-
-.faq__item summary:hover::after {
-  color: var(--ink);
-}
-
-.footer__links a {
-  transition: color 0.2s ease;
-}
-
-/* Responsive */
-
-@media (max-width: 940px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "head"
-      "copy"
-      "rings";
-    gap: 24px;
+@media (min-width: 700px) and (max-width: 999px) {
+  .tier--opening {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 
-  .rings {
-    width: min(240px, 100%);
+  .tier--opening .panel--wake {
+    grid-column: 1;
   }
 
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
+  .tier--opening .panel:nth-of-type(2) {
+    grid-column: 2;
   }
 
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
+  .tier--opening .panel:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+
+  .tier--payoff {
+    grid-template-columns: 3fr 4fr;
+    align-items: start;
+  }
+}
+
+/* Desktop — printed page composition with lettering set over the artwork */
+
+@media (min-width: 1000px) {
+  .tier--opening {
+    /* Equal columns: all three panels are 4:3, so equal width is what makes the
+       frames the same height while each frame still hugs its own artwork. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .tier--payoff {
+    grid-template-columns: 3fr 4fr;
+    align-items: start;
+  }
+
+  /* Panel 03 — the frame wraps the artwork, so the instruction is a narration box set
+     on the clear wall above the phone rather than a paper column beside the art. */
+  .panel--wide .letter--narration {
+    top: 4%;
+    left: 57%;
+    max-width: 29%;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .panel__letters {
+    position: absolute;
+    top: var(--frame);
+    right: var(--frame);
+    bottom: var(--frame);
+    left: var(--frame);
+    display: block;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .letter {
+    position: absolute;
+    max-width: 46%;
+    padding: 0.42em 0.7em 0.46em;
+    font-size: 0.82rem;
+  }
+
+  .letter--narration {
+    border: 2px solid var(--ink);
+    background: var(--box);
+  }
+
+  .letter--speech {
+    padding: 0.5em 0.9em;
+    border-width: 2.5px;
+    background: #fff;
+  }
+
+  /* Short tail: an ink triangle with a white core, so the balloon's border opens into it.
+     The core is the same triangle inset by the 2.5px border on the two outer edges. */
+  .letter--speech::before,
+  .letter--speech::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  .letter--speech::before {
+    left: 1.6em;
+    bottom: -16px;
+    border-width: 16px 14px 0 0;
+    border-color: var(--ink) transparent transparent transparent;
+  }
+
+  .letter--speech::after {
+    left: calc(1.6em + 2.5px);
+    bottom: -9.35px;
+    border-width: 9.35px 8.18px 0 0;
+    border-color: #fff transparent transparent transparent;
+  }
+
+  .letter--badge {
+    padding: 0.36em 0.7em 0.4em;
+  }
+
+  .letter--link {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+  }
+
+  /* Panel 00 — the next morning */
+  .letter--wake {
+    top: 4%;
+    left: 3%;
+    max-width: 62%;
+    font-size: clamp(0.78rem, 3.1cqw, 0.98rem);
+  }
+
+  /* Panel 01 — missed rings */
+  .letter--narration.letter--p01 {
+    top: 10%;
+    left: 3%;
+    max-width: 48%;
+    font-size: clamp(0.7rem, 2.95cqw, 0.95rem);
+  }
+
+  .letter--speech.letter--p01 {
+    top: 3%;
+    right: 3%;
+    max-width: 44%;
+    font-size: clamp(0.72rem, 2.9cqw, 0.95rem);
+  }
+
+  /* Panel 01 — the label sits beside the phone so it never crowds the narration box */
+  .label--p01 {
+    left: 36.5%;
+    top: 37%;
+  }
+
+  .label--p01::after {
+    top: 50%;
+    bottom: auto;
+    left: -6px;
+    margin: -5px 0 0;
+  }
+
+  /* Panel 02 — download */
+  .letter--narration.letter--p02 {
+    top: 10%;
+    left: 3%;
+    max-width: 48%;
+    font-size: clamp(0.7rem, 2.95cqw, 0.95rem);
+  }
+
+  .letter--link {
+    right: 3%;
+    bottom: 4%;
+  }
+
+  /* Panel 04 — wait */
+  .letter--narration.letter--p04 {
+    left: -6px;
+    bottom: -8px;
+    max-width: 56%;
+    font-size: clamp(0.72rem, 2.55cqw, 0.95rem);
+  }
+
+  /* Panel 05 — closed rings */
+  .letter--narration.letter--p05 {
+    top: 6%;
+    left: 3%;
+    max-width: 38%;
+    font-size: clamp(0.75rem, 2.1cqw, 1rem);
+  }
+
+  /* Panel 06 — streak award */
+  .letter--narration.letter--p06 {
+    top: 2.2%;
+    left: 34%;
+    max-width: 27%;
+    font-size: clamp(0.8rem, 1.3cqw, 1.05rem);
+  }
+
+  .letter--speech.letter--p06 {
+    top: 12.5%;
+    left: 38.5%;
+    font-size: clamp(0.85rem, 1.45cqw, 1.15rem);
+  }
+
+  .letter--badge.letter--p06 {
+    top: 68%;
+    left: 63%;
+    max-width: 32%;
+    font-size: clamp(0.8rem, 1.3cqw, 1.05rem);
   }
 }
 
 @media (max-width: 560px) {
   :root {
-    --page: min(100% - 44px, 1120px);
+    --page: min(100% - 28px, 1120px);
   }
 
-  .topbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px 24px;
-    padding: 4px 0 14px;
-  }
-
-  .hero {
-    padding-top: 8px;
-  }
-
-  h1 {
-    font-size: clamp(2.05rem, 8.4vw, 2.6rem);
-  }
-
-  .answer {
-    font-size: 1.0625rem;
-    line-height: 1.42;
-  }
-
-  .cta {
-    margin-top: 22px;
-  }
-
-  .step {
-    padding: 20px;
+  .masthead__bar {
+    padding-bottom: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .rings__svg,
-  .base,
-  .baserot,
-  .arc,
-  .reveal,
-  .caprot,
-  .capshadow {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
   }
 }
