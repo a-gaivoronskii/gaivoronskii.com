@@ -45,7 +45,6 @@ h1,
 h2,
 h3,
 p,
-figure,
 ul,
 ol {
   margin-top: 0;
@@ -253,41 +252,6 @@ h3 {
   line-height: 1.4;
 }
 
-/* Device frame for the real capture */
-
-.phone {
-  position: relative;
-  padding: 9px;
-  border-radius: 50px;
-  background: linear-gradient(150deg, #55555b 0%, #1d1d1f 36%, #303033 100%);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 26px 60px rgba(0, 0, 0, 0.7),
-    0 0 80px rgba(250, 17, 79, 0.14);
-  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease;
-}
-
-.phone:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.26),
-    0 34px 76px rgba(0, 0, 0, 0.75),
-    0 0 120px rgba(250, 17, 79, 0.24);
-}
-
-.phone--shot {
-  width: min(300px, 100%);
-  aspect-ratio: 402 / 874;
-}
-
-.phone__screen {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 42px;
-  background: #000;
-}
-
 /* Sections */
 
 .section {
@@ -405,75 +369,6 @@ h3 {
   margin: 20px 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
-}
-
-/* Before / after */
-
-.ba__controls {
-  display: inline-flex;
-  gap: 4px;
-  margin-bottom: 24px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.ba__controls[hidden] {
-  display: none;
-}
-
-.ba__control {
-  min-height: 44px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.ba__control[aria-pressed="true"] {
-  background: #fff;
-  color: #000;
-}
-
-.ba__panels {
-  display: grid;
-  gap: 32px;
-}
-
-.ba__panel {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(20px, 4vw, 48px);
-}
-
-.ba__panel[hidden] {
-  display: none;
-}
-
-.shot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-}
-
-.shot .phone__screen img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ba__text p {
-  max-width: 58ch;
-  color: var(--ink-soft);
 }
 
 /* FAQ */
@@ -1278,14 +1173,6 @@ h3 {
   box-shadow: 0 26px 60px rgba(250, 17, 79, 0.2);
 }
 
-.ba__control:hover {
-  color: var(--ink);
-}
-
-.ba__control[aria-pressed="true"]:hover {
-  color: #000;
-}
-
 .faq__item {
   transition: background-color 0.25s ease;
 }
@@ -1327,10 +1214,6 @@ h3 {
   }
 
   .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ba__panel {
     grid-template-columns: minmax(0, 1fr);
   }
 }
