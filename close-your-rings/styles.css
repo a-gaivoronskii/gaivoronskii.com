@@ -314,6 +314,7 @@ h1 {
   min-width: 0;
   border: var(--frame) solid var(--ink);
   background: var(--paper);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 .panel__art picture {
