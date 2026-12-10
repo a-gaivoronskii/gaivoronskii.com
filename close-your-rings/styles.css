@@ -204,6 +204,11 @@ h1 {
   line-height: 1.5;
 }
 
+.answer ol {
+  margin: 0 0 10px;
+  padding-inline-start: 1.5em;
+}
+
 .cta {
   display: flex;
   align-items: center;
@@ -462,6 +467,7 @@ h1 {
   margin-top: clamp(40px, 6vw, 72px);
 }
 
+.answer h2,
 .guide h2,
 .faq h2 {
   margin-bottom: 10px;
