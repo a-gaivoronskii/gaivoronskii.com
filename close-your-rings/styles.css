@@ -528,6 +528,10 @@ h1 {
   content: "–";
 }
 
+.faq__answer {
+  scroll-margin-block-start: 5rem;
+}
+
 .faq__item p {
   max-width: 72ch;
   padding-bottom: 18px;

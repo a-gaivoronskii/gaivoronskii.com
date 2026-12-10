@@ -18,7 +18,8 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preload" as="image" fetchpriority="high" media="(max-width: 999px)" imagesrcset="assets/comic/00-wake-up-720.webp 720w, assets/comic/00-wake-up-1080.webp 1080w" imagesizes="(max-width: 699px) calc(100vw - 40px), (max-width: 999px) calc(50vw - 37px), 364px">
   <link rel="preload" as="image" fetchpriority="high" media="(min-width: 1000px)" href="assets/comic/00-wake-up.webp">
-  <link rel="stylesheet" href="styles.css?v=20261210-2">
+  <link rel="stylesheet" href="styles.css?v=20261210-3">
+  <script src="faq.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +38,7 @@
           <a href="/activity/">About Activity Plus</a>
         </nav>
       </div>
-      <p class="masthead__line"><span class="masthead__presents">Activity Plus presents:</span> <span class="masthead__title">Close Your Rings.</span></p>
+      <p class="masthead__line"><span class="masthead__presents">Activity Plus presents:</span> <span class="masthead__title">Close Your Rings</span></p>
     </header>
 
     <main id="main">
@@ -207,68 +208,82 @@
       <section class="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Frequently Asked Questions</h2>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>Which rings can Close Rings complete?</summary>
-          <p>
-            Move, Exercise, and Stand for the day you select. Activity Plus verifies all three in Health before it
-            shows success.
-          </p>
+          <div class="faq__answer">
+            <p>
+              Move, Exercise, and Stand for the day you select. Activity Plus verifies all three in Health before it
+              shows success.
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>When can I close today’s rings?</summary>
-          <p>
-            Starting at 9 PM local time. Before 9 PM the Today card reads “Unlocks at 9 PM” and the button reads
-            “Today Unlocks at 9 PM.”
-          </p>
+          <div class="faq__answer">
+            <p>
+              Starting at 9 PM local time. Before 9 PM the Today card reads “Unlocks at 9 PM” and the button reads
+              “Today Unlocks at 9 PM.”
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>Can I close older missed days?</summary>
-          <p>
-            Close Rings offers two days only: yesterday, and today starting at 9 PM. Older days are not selectable, so
-            a gap longer than one day cannot be filled with Close Rings.
-          </p>
+          <div class="faq__answer">
+            <p>
+              Close Rings offers two days only: yesterday, and today starting at 9 PM. Older days are not selectable, so
+              a gap longer than one day cannot be filled with Close Rings.
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" id="faq-move-streak" open>
+        <details class="faq__item">
           <summary>When does my Longest Move Streak update after using Close Rings?</summary>
-          <p>
-            After closing yesterday’s rings, you may see the rings close in Fitness before the streak award updates.
-            In our experience, the award usually appeared for today once we closed today’s rings, and the streak
-            continued. Check <strong>Summary → Awards → Longest Move Streak</strong> in Fitness after closing today’s rings.
-          </p>
-          <p>
-            When you use Close Rings for today, the award usually appears in Fitness after the rings close if your
-            streak qualifies for it.
-          </p>
+          <div class="faq__answer" id="faq-move-streak">
+            <p>
+              After closing yesterday’s rings, you may see the rings close in Fitness before the streak award updates.
+              In our experience, the award usually appeared for today once we closed today’s rings, and the streak
+              continued. Check <strong>Summary → Awards → Longest Move Streak</strong> in Fitness after closing today’s rings.
+            </p>
+            <p>
+              When you use Close Rings for today, the award usually appears in Fitness after the rings close if your
+              streak qualifies for it.
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>What if my Activity rings disappeared or stopped syncing?</summary>
-          <p>
-            Use Close Rings when the day appears in Fitness and one or more rings stayed open. If a day disappeared
-            or Apple Watch activity stopped syncing, check Fitness Tracking and your Health data sources using
-            <a href="https://support.apple.com/en-us/108779">Apple’s guide to managing Health data</a>.
-          </p>
+          <div class="faq__answer">
+            <p>
+              Use Close Rings when the day appears in Fitness and one or more rings stayed open. If a day disappeared
+              or Apple Watch activity stopped syncing, check Fitness Tracking and your Health data sources using
+              <a href="https://support.apple.com/en-us/108779">Apple’s guide to managing Health data</a>.
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>What if my Apple Watch missed a workout?</summary>
-          <p>
-            If you did a workout your watch missed, open Health on your iPhone, find <strong>Activity → Workouts</strong>,
-            and tap <strong>Add</strong>. Enter the workout’s actual start and end times for Exercise credit and its
-            calories for Move credit. Open Fitness to check your rings. See
-            <a href="https://support.apple.com/en-us/101952">Apple’s steps for adding a workout</a>.
-          </p>
+          <div class="faq__answer">
+            <p>
+              If you did a workout your watch missed, open Health on your iPhone, find <strong>Activity → Workouts</strong>,
+              and tap <strong>Add</strong>. Enter the workout’s actual start and end times for Exercise credit and its
+              calories for Move credit. Open Fitness to check your rings. See
+              <a href="https://support.apple.com/en-us/101952">Apple’s steps for adding a workout</a>.
+            </p>
+          </div>
         </details>
 
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary>What if Fitness hasn’t refreshed after I used Close Rings?</summary>
-          <p>
-            Keep your Apple Watch powered on and close to your iPhone, then close and reopen Fitness. Activity Plus may
-            show “Fitness app may still be syncing” — you can run the check again or look again in a minute.
-          </p>
+          <div class="faq__answer">
+            <p>
+              Keep your Apple Watch powered on and close to your iPhone, then close and reopen Fitness. Activity Plus may
+              show “Fitness app may still be syncing” — you can run the check again or look again in a minute.
+            </p>
+          </div>
         </details>
       </section>
 
