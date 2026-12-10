@@ -1,3 +1,24 @@
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("assets/fonts/roboto-condensed.woff2") format("woff2");
+  font-weight: 800 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("assets/fonts/noto-sans-devanagari.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 :root {
   /* Paper and ink drawn from the supplied artwork */
   --paper: #f6eedd;
@@ -16,7 +37,30 @@
   --page: min(1120px, calc(100% - 48px));
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: "Avenir Next Condensed", "HelveticaNeue-CondensedBold", "Arial Narrow", "Roboto Condensed", Impact, Haettenschweiler, sans-serif;
+  --font-display: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --masthead-title-size: clamp(2.75rem, 8.5vw, 7.2rem);
+  --masthead-title-line-height: 1.04;
+  --heading-line-height: 1.13;
+}
+
+html:lang(fr) {
+  --masthead-title-size: clamp(2.75rem, 8.5vw, 6.5rem);
+}
+
+html:lang(hi) {
+  --font: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  --font-display: var(--font);
+  --masthead-title-size: clamp(2.375rem, 7.8vw, 6.25rem);
+  --masthead-title-line-height: 1.24;
+  --heading-line-height: 1.25;
+}
+
+html:lang(zh-Hans) {
+  --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font);
+  --masthead-title-size: clamp(2.375rem, 8.5vw, 6.5rem);
+  --masthead-title-line-height: 1.14;
+  --heading-line-height: 1.2;
 }
 
 *,
@@ -213,25 +257,26 @@ img {
 }
 
 .masthead__line {
-  padding: clamp(10px, 1.6vw, 18px) 0 clamp(12px, 1.8vw, 20px);
+  display: grid;
+  row-gap: clamp(6px, 1vw, 12px);
+  padding: clamp(12px, 1.65vw, 20px) 0 clamp(14px, 1.9vw, 22px);
   font-family: var(--font-display);
-  font-stretch: condensed;
-  font-weight: 800;
-  line-height: 0.94;
+  font-weight: 900;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-wrap: balance;
 }
 
 .masthead__presents {
-  display: block;
   font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  line-height: var(--heading-line-height);
   letter-spacing: 0.08em;
 }
 
 .masthead__title {
-  display: block;
-  font-size: clamp(3rem, 9.4vw, 7.2rem);
+  font-size: var(--masthead-title-size);
+  line-height: var(--masthead-title-line-height);
+  overflow-wrap: anywhere;
 }
 
 /* Opening answer and CTA */
@@ -243,12 +288,15 @@ img {
 h1 {
   margin-bottom: 14px;
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-size: clamp(1.9rem, 4.2vw, 3.1rem);
-  font-weight: 800;
-  line-height: 1.02;
+  font-weight: 900;
+  line-height: var(--heading-line-height);
   letter-spacing: 0.005em;
   text-wrap: balance;
+}
+
+.product-name {
+  white-space: nowrap;
 }
 
 .answer {
@@ -334,7 +382,6 @@ h1 {
   border: 2px solid var(--ink);
   background: var(--yellow);
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -407,7 +454,6 @@ h1 {
   background: var(--ink);
   color: var(--box);
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-size: 0.9375rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -433,7 +479,6 @@ h1 {
 
 .letter--narration {
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -454,7 +499,6 @@ h1 {
   border: 2px solid var(--ink);
   background: var(--yellow);
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -477,7 +521,6 @@ h1 {
   background: var(--ink);
   color: var(--box);
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.2;
@@ -526,10 +569,9 @@ h1 {
 .faq h2 {
   margin-bottom: 10px;
   font-family: var(--font-display);
-  font-stretch: condensed;
   font-size: clamp(1.5rem, 2.7vw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.08;
+  font-weight: 900;
+  line-height: var(--heading-line-height);
   letter-spacing: 0.01em;
   text-wrap: balance;
 }
@@ -615,6 +657,10 @@ h1 {
   margin-top: 16px;
   color: var(--muted);
   font-size: 0.8125rem;
+}
+
+html:is(:lang(hi), :lang(zh-Hans)) :is(.masthead__line, .masthead__presents, .comic__label, .letter--narration, .letter--badge, .label) {
+  letter-spacing: normal;
 }
 
 /* Mid widths — wrap the opening sequence into narrower rows, in reading order */
@@ -831,7 +877,25 @@ h1 {
   }
 
   .masthead__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 14px;
     padding-bottom: 10px;
+  }
+
+  .masthead__nav {
+    display: contents;
+  }
+
+  .masthead__bar .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    column-gap: 16px;
+  }
+
+  .language-picker {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
